@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Company filing report</title>
+<style>
+:root{color-scheme:light;--paper:#fff;--ink:#14213d;--mute:#5c667a;--line:#dde2ea;--brand:#1746a2;--loss:#b42318;--warn:#8a5a00;--wash:#fff6df}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--paper:#101828;--ink:#e8ecf4;--mute:#a3adc2;--line:#2d3850;--brand:#7ea6ff;--loss:#ff8a80;--warn:#f2c063;--wash:#2b2414}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+main{max-width:1040px;margin:auto;padding:40px 24px 80px}
+h1,h2,.story,.big{font-family:Charter,"Iowan Old Style",Georgia,serif;line-height:1.25}
+h1{font-size:2.2rem;margin:0;padding-bottom:16px;border-bottom:3px solid var(--ink)}
+h2{font-size:1.35rem;margin:56px 0 16px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.story{font-size:1.45rem;max-width:38em;margin:32px 0}
+.mute{color:var(--mute);font-size:.875rem}
+.cards,.two{display:grid;gap:32px}.cards{grid-template-columns:repeat(3,1fr)}.two{grid-template-columns:1fr 1fr}.split{grid-template-columns:3fr 2fr}
+.big{font-size:2rem}.toggle{display:flex;flex-wrap:wrap;gap:8px}
+button,textarea,input{font:inherit;color:inherit;background:var(--paper);border:1px solid var(--line);border-radius:4px;padding:6px 12px;max-width:100%}
+button{cursor:pointer}button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+textarea{width:100%;min-height:120px;display:block;margin:8px 0}
+.row{display:grid;grid-template-columns:72px 1fr 120px;gap:12px;align-items:center;min-height:36px}
+.track{position:relative;height:18px}.bar{position:absolute;top:0;bottom:0;min-width:3px;background:var(--brand)}
+.bar.neg{background:var(--loss)}.zero{position:absolute;top:-6px;bottom:-6px;width:1px;background:var(--mute)}
+.bar.sus{background:repeating-linear-gradient(45deg,transparent 0 3px,var(--warn) 3px 6px);border:2px solid var(--warn);min-width:8px}
+.val{text-align:right}.note{background:var(--wash);border-left:3px solid var(--warn);padding:8px 14px;margin:12px 0}
+ul{list-style:none;padding:0;margin:0}li{padding:10px 0;border-bottom:1px solid var(--line)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:.875rem}td,th{text-align:left;padding:8px;border-bottom:1px solid var(--line);vertical-align:top}
+#error{color:var(--loss)}pre{white-space:pre-wrap}
+@media(max-width:720px){main{padding:24px 16px 56px}.cards,.two,.split{grid-template-columns:1fr}.row{grid-template-columns:64px 1fr 96px;gap:8px;font-size:.875rem}h1{font-size:1.7rem}.story{font-size:1.2rem}}
+</style></head><body><main>
+<details><summary class="mute">Try another file</summary>
+<p><input type="file" id="file" accept=".json,application/json" aria-label="Choose a JSON file"></p>
+<textarea id="paste" aria-label="Paste JSON" placeholder="Or paste filings JSON here"></textarea>
+<button id="run">Show report</button> <button id="reset">Restore default</button></details>
+<div id="error" role="alert"></div><div id="report"></div>
+</main>
+<script type="application/json" id="default">{
+ "note": "This company and every figure are made up.",
+ "company": "Tarangini Packaging Private Limited",
+ "filings": [
+  {
+   "id": "S1001",
+   "form": "Incorporation",
+   "filed": "2016-07-11",
+   "financial_year": null,
+   "directors": [
+    "Meera Joshi",
+    "Arvind Rao"
+   ],
+   "capital_inr": 100000
+  },
+  {
+   "id": "S1014",
+   "form": "Accounts",
+   "filed": "2017-10-28",
+   "financial_year": "2016-17",
+   "unit": "rupees",
+   "revenue": 1840000,
+   "profit": -310000
+  },
+  {
+   "id": "S1015",
+   "form": "Annual return",
+   "filed": "2017-11-26",
+   "financial_year": "2016-17",
+   "shareholders": 2
+  },
+  {
+   "id": "S1042",
+   "form": "Accounts",
+   "filed": "2018-10-30",
+   "financial_year": "2017-18",
+   "unit": "lakhs",
+   "revenue": 96.4,
+   "profit": 4.1
+  },
+  {
+   "id": "S1043",
+   "form": "Annual return",
+   "filed": "2018-11-29",
+   "financial_year": "2017-18",
+   "shareholders": 2
+  },
+  {
+   "id": "S1077",
+   "form": "Share allotment",
+   "filed": "2019-02-15",
+   "financial_year": null,
+   "shares": 15000,
+   "raised_inr": 4500000
+  },
+  {
+   "id": "S1081",
+   "form": "Accounts",
+   "filed": "29/10/2019",
+   "financial_year": "2018-19",
+   "unit": "lakhs",
+   "revenue": 214.7,
+   "profit": 18.2
+  },
+  {
+   "id": "S1081",
+   "form": "Accounts",
+   "filed": "2019-10-29",
+   "financial_year": "2018-19",
+   "unit": "lakhs",
+   "revenue": 214.7,
+   "profit": 18.2
+  },
+  {
+   "id": "S1102",
+   "form": "Loan registered",
+   "filed": "2020-01-20",
+   "financial_year": null,
+   "lender": "Sample Bank",
+   "amount_inr": 12000000
+  },
+  {
+   "id": "S1129",
+   "form": "Accounts",
+   "filed": "2021-01-12",
+   "financial_year": "2019-20",
+   "unit": "lakhs",
+   "revenue": 198.3,
+   "profit": -22.6
+  },
+  {
+   "id": "S1130",
+   "form": "Director left",
+   "filed": "2020-12-02",
+   "financial_year": null,
+   "name": "Arvind Rao"
+  },
+  {
+   "id": "S1131",
+   "form": "Director joined",
+   "filed": "2020-12-02",
+   "financial_year": null,
+   "name": "Farah Khan"
+  },
+  {
+   "id": "S1166",
+   "form": "Accounts",
+   "filed": "2022-10-27",
+   "financial_year": "2021-22",
+   "unit": "lakhs",
+   "revenue": 402.9,
+   "profit": 31.5
+  },
+  {
+   "id": "S1171",
+   "form": "Accounts",
+   "filed": "2022-12-15",
+   "financial_year": "2021-22",
+   "unit": "lakhs",
+   "revenue": 412.9,
+   "profit": 29.8,
+   "note": "Revised"
+  },
+  {
+   "id": "S1190",
+   "form": "Loan repaid",
+   "filed": "2019-06-30",
+   "financial_year": null,
+   "lender": "Sample Bank",
+   "amount_inr": 12000000
+  },
+  {
+   "id": "S1204",
+   "form": "Accounts",
+   "filed": "2023-10-29",
+   "financial_year": "2022-23",
+   "unit": "crores",
+   "revenue": 6.38,
+   "profit": 0.54
+  },
+  {
+   "id": "S1205",
+   "form": "Annual return",
+   "filed": "2023-11-28",
+   "financial_year": "2022-23",
+   "shareholders": 5
+  },
+  {
+   "id": "S1239",
+   "form": "Accounts",
+   "filed": "2024-10-30",
+   "financial_year": "2023-24",
+   "unit": "lakhs",
+   "revenue": 8.91,
+   "profit": 0.77
+  },
+  {
+   "id": "S1266",
+   "form": "Accounts",
+   "filed": "2025-10-30",
+   "financial_year": "2024-25",
+   "unit": "lakhs",
+   "revenue": 1124.6,
+   "profit": 102.3
+  }
+ ]
+}</script>
+<script>
+const CONFIG={unitToLakh:{rupees:1e-5,lakhs:1,crores:100},suspectRatio:20,years:10,page:50,flags:12,
+ accountsDue:"-12-31" /* page's own lateness threshold, not a legal deadline */};
+const $=id=>document.getElementById(id);
+const h=(tag,cls,...kids)=>{const e=document.createElement(tag);if(cls)e.className=cls;e.append(...kids.filter(k=>k!=null&&k!==false));return e};
+const button=(label,fn,on)=>{const b=h("button","",label);b.onclick=fn;if(on!=null)b.setAttribute("aria-pressed",on);return b};
+
+/* 1. load */
+function load(text){
+ if(!text.trim())throw {msg:"No filings found. The input is empty."};
+ let data;try{data=JSON.parse(text)}catch(e){throw {msg:"This isn’t valid JSON.",detail:e.message}}
+ if(!data||!Array.isArray(data.filings))throw {msg:"Expected an object with a “filings” list."};
+ if(!data.filings.length)throw {msg:"No filings found."};
+ return data;
+}
+
+/* 2. clean: never edits the original values */
+function isoDate(s){
+ if(typeof s!=="string")return null;
+ const m=s.match(/^(\d{2})\/(\d{2})\/(\d{4})$/),v=m?`${m[3]}-${m[2]}-${m[1]}`:s;
+ const d=new Date(v+"T00:00:00Z");
+ return /^\d{4}-\d{2}-\d{2}$/.test(v)&&!isNaN(d)&&d.toISOString().slice(0,10)===v?v:null;
+}
+const fyStart=s=>{const m=String(s).match(/^((?:19|20)\d\d)-(\d\d)$/);return m&&(+m[1]+1)%100===+m[2]?+m[1]:null};
+const fyName=y=>y+"-"+String((y+1)%100).padStart(2,"0");
+const fyOfDate=d=>+d.slice(0,4)-(+d.slice(5,7)<4?1:0);
+const stable=o=>JSON.stringify(o,Object.keys(o).sort());
+
+function clean(data){
+ const flags=[],records=[],seen=new Map(),flag=(ids,text)=>flags.push({ids,text});
+ data.filings.forEach((raw,i)=>{
+  if(!raw||typeof raw!=="object"||!raw.id||!raw.form)return flag("Record "+(i+1),"Skipped: it has no ID or form.");
+  const date=isoDate(raw.filed),key=stable({...raw,filed:date||raw.filed}),id=String(raw.id);
+  const same=seen.get(id)||[];
+  if(same.includes(key))return flag(id,"Exact duplicate (after matching date formats). Counted once.");
+  if(same.length)flag(id,"Same ID with different content. Both kept.");
+  seen.set(id,[...same,key]);
+  if(!date)flag(id,`Unreadable filing date: ${raw.filed}`);
+  else if(date!==raw.filed)flag(id,`Date written as ${raw.filed}; read as ${date} (day/month/year).`);
+  records.push({...raw,id,date,raw});
+ });
+
+ const byYear=new Map();
+ records.filter(r=>r.form==="Accounts").forEach(r=>{
+  const y=fyStart(r.financial_year);
+  if(y==null)return flag(r.id,"Accounts without a readable financial year. Not charted.");
+  byYear.set(y,[...(byYear.get(y)||[]),r]);
+  if(r.date&&r.date>(y+1)+CONFIG.accountsDue)flag(r.id,`Accounts for ${fyName(y)} filed late in the year or after it (${r.date}).`);
+ });
+
+ const accounts=[...byYear].sort((a,b)=>a[0]-b[0]).map(([year,list])=>{
+  const revised=r=>/revised/i.test(r.note||"")?1:0;
+  list.sort((a,b)=>revised(b)-revised(a)||String(b.date||"").localeCompare(String(a.date||"")));
+  const r=list[0],k=CONFIG.unitToLakh[r.unit];
+  const num=v=>k&&typeof v==="number"&&isFinite(v)?v*k:null;
+  if(list.length>1)flag(list.map(x=>x.id).join(", "),`${list.length} sets of accounts for ${fyName(year)}. Showing ${r.id}; others: `+list.slice(1).map(x=>`${x.id} revenue ${x.revenue}, profit ${x.profit} ${x.unit}`).join("; ")+".");
+  if(!k)flag(r.id,`Unknown unit “${r.unit}”. Original kept, not charted.`);
+  else{if(r.unit!=="lakhs")flag(r.id,`Filed in ${r.unit}; converted to lakhs for display.`);
+   if(num(r.revenue)==null||num(r.profit)==null)flag(r.id,"Revenue or profit is missing or not a number.");}
+  return {year,id:r.id,unit:r.unit,revenue:num(r.revenue),profit:num(r.profit)};
+ });
+
+ accounts.forEach((a,i)=>{
+  const near=[accounts[i-1],accounts[i+1]].filter(n=>n&&n.revenue>0);
+  a.suspect=a.unit==="lakhs"&&a.revenue>0&&near.length>0&&near.every(n=>n.revenue/a.revenue>=CONFIG.suspectRatio);
+  if(a.suspect)flag(a.id,`Unit may be wrong. Revenue ${a.revenue} and profit ${a.profit} are filed as lakhs; they could be crores. Not confirmed.`);
+ });
+
+ const first=accounts[0]?.year,last=accounts.at(-1)?.year;
+ const inc=records.find(r=>r.form==="Incorporation"&&r.date);
+ const partial=inc&&inc.date.slice(5)!=="04-01"?fyOfDate(inc.date):null;
+ if(accounts.length){
+  const returns=new Set(records.filter(r=>r.form==="Annual return").map(r=>fyStart(r.financial_year)));
+  const gap=[],noReturn=[];
+  for(let y=first;y<=last;y++){if(!byYear.has(y))gap.push(fyName(y));if(!returns.has(y))noReturn.push(fyName(y))}
+  if(gap.length)flag("Accounts","None in this file for "+gap.join(", ")+".");
+  if(noReturn.length)flag("Annual returns","None in this file for "+noReturn.join(", ")+".");
+  if(new Date()>new Date(Date.UTC(last+2,11,31)))flag("Accounts",`Nothing in this file for ${fyName(last+1)} yet.`);
+ }
+ records.filter(r=>r.form==="Loan repaid"&&r.date).forEach(r=>{
+  const loans=records.filter(l=>l.form==="Loan registered"&&l.date&&l.lender===r.lender&&l.amount_inr===r.amount_inr);
+  if(loans.length&&loans.every(l=>l.date>r.date))flag([r.id,...loans.map(l=>l.id)].join(", "),"Repayment is dated before the loan was registered. Dates kept as filed.");
+ });
+ return {records,accounts,flags,partial};
+}
+
+/* 3. summarise */
+const money=v=>v==null?"not available":(v<0?"−":"")+"₹"+(Math.abs(v)>=100?(Math.abs(v)/100).toFixed(2)+" crore":Math.abs(v).toFixed(1)+" lakh");
+const shown=(a,key,crore)=>a[key]==null?null:a[key]*(a.suspect&&crore?100:1);
+function summarise({accounts}){
+ const ok=accounts.filter(a=>!a.suspect&&a.revenue!=null);
+ if(!ok.length)return "There are no usable accounts to summarise.";
+ const a=ok[0],b=ok.at(-1),losses=ok.filter(x=>x.profit<0).map(x=>fyName(x.year));
+ const one=ok.length>1?`Sales were ${money(a.revenue)} in ${fyName(a.year)} and ${money(b.revenue)} in ${fyName(b.year)}.`:`Sales were ${money(a.revenue)} in ${fyName(a.year)}.`;
+ return one+(losses.length?` Losses were filed for ${losses.join(" and ")}.`:" No losses appear in the checked years.")+(accounts.some(x=>x.suspect)?" At least one year has a doubtful unit.":"");
+}
+
+/* 4. render */
+let model,view={crore:false,allYears:false,allFlags:false,rows:CONFIG.page};
+function chart(title,key,list){
+ const vals=list.map(a=>shown(a,key,view.crore)).filter(v=>v!=null);
+ const lo=Math.min(0,...vals),span=(Math.max(0,...vals)-lo)||1,pct=v=>(v-lo)/span*100;
+ const box=h("div","",h("h2","",title));
+ const years=new Map(list.map(a=>[a.year,a]));
+ if(!list.length)return box;
+ for(let y=list[0].year;y<=list.at(-1).year;y++){
+  const a=years.get(y),v=a?shown(a,key,view.crore):null,track=h("div","track");
+  if(v!=null){const bar=h("div","bar"+(v<0?" neg":"")+(a.suspect?" sus":""));
+   bar.style.left=pct(Math.min(v,0))+"%";bar.style.width=Math.abs(v)/span*100+"%";
+   const zero=h("div","zero");zero.style.left=pct(0)+"%";track.append(bar,zero)}
+  else track.append(h("span","mute",a?"Not charted":"No accounts in file"));
+  box.append(h("div","row",h("span","",fyName(y)+(y===model.partial?"*":"")),track,h("span","val",v==null?"":money(v)+(a.suspect?" ?":""))));
+ }
+ return box;
+}
+function events(r){
+ const na="not available";
+ const count=v=>typeof v==="number"?v.toLocaleString("en-IN"):na;
+ const rupees=v=>typeof v==="number"?money(v/1e5):na;
+ if(r.form==="Incorporation")return `Incorporated. Directors: ${[].concat(r.directors||[]).join(", ")||na}. Capital: ${typeof r.capital_inr==="number"?"₹"+count(r.capital_inr):na}`;
+ if(r.form==="Share allotment")return `Share allotment. Shares: ${count(r.shares)}; raised: ${rupees(r.raised_inr)}`;
+ if(String(r.form).startsWith("Loan"))return `${r.form}: ${rupees(r.amount_inr)}, lender: ${r.lender||na}`;
+ if(String(r.form).startsWith("Director"))return `${r.form}: ${r.name||na}`;
+ if(r.form==="Annual return")return `Annual return. Shareholders: ${count(r.shareholders)}`;
+ return String(r.form);
+}
+function timeline(){
+ const years=new Map(),add=(y,node)=>years.set(y,[...(years.get(y)||[]),node]);
+ model.accounts.forEach(a=>add(a.year,h("div",a.suspect?"note":"",`Revenue ${money(shown(a,"revenue",view.crore))}, profit ${money(shown(a,"profit",view.crore))} (${a.id}${a.suspect?", unit unverified":""})`)));
+ const filed=model.accounts.map(a=>a.year);
+ for(let y=filed[0];y<filed.at(-1);y++)if(!filed.includes(y))add(y,h("div","mute","No accounts in file"));
+ model.records.filter(r=>r.form!=="Accounts").forEach(r=>{
+  const y=fyStart(r.financial_year)??(r.date?fyOfDate(r.date):null);
+  const warned=model.flags.some(f=>f.ids.split(", ").includes(r.id));
+  add(y,h("div",warned?"note":"",events(r)+` (${r.id}, filed on ${r.date||r.raw.filed})`));
+ });
+ let keys=[...years.keys()].sort((a,b)=>(a??9999)-(b??9999));
+ const total=keys.length;if(!view.allYears)keys=keys.slice(-CONFIG.years);
+ return h("div","",h("h2","","Year by year"),h("ul","",...keys.map(y=>h("li","",h("strong","",y==null?"Date unknown":fyName(y)+(y===model.partial?" (partial year)":"")),...years.get(y)))),
+  total>CONFIG.years&&!view.allYears&&button(`Show all ${total} years`,()=>{view.allYears=true;render()}));
+}
+function render(){
+ const {accounts,records,flags}=model,last=accounts.at(-1);
+ const list=view.allYears?accounts:accounts.slice(-CONFIG.years);
+ const card=(label,value,sub)=>h("div","",h("div","mute",label),h("div","big",value),h("div","mute",sub));
+ const sus=accounts.filter(a=>a.suspect),latest=k=>last?money(shown(last,k,view.crore))+(last.suspect?" ?":""):"not available";
+ const when=last?fyName(last.year)+(last.suspect?", unit unverified":""):"";
+ const toggle=crore=>button(crore?"If crores (unverified)":"As filed (lakhs)",()=>{view.crore=crore;render()},view.crore===crore);
+ const rows=records.slice(0,view.rows).map(r=>h("tr","",h("td","",r.id),h("td","",r.form),h("td","",String(r.raw.filed)),h("td","",Object.entries(r.raw).filter(([k])=>!["id","form","filed"].includes(k)).map(([k,v])=>`${k}: ${v===null?"null":typeof v==="object"?JSON.stringify(v):v}`).join("; "))));
+ $("report").replaceChildren(
+  h("h1","",String(model.company||"Unnamed company")),h("p","mute",String(model.note||"")),
+  h("p","story",summarise(model)),
+  h("div","cards",card("Latest revenue",latest("revenue"),when),card("Latest profit or loss",latest("profit"),when),card("Items to check",String(flags.length),"Listed below")),
+  h("h2","","Sales and profit"),
+  sus.length?h("div","toggle",toggle(false),toggle(true)):"",
+  ...sus.map(a=>h("p","note",`${fyName(a.year)} unit may be wrong. Filed as revenue ₹${a.revenue} lakh; could be ₹${a.revenue} crore (${a.id}). Changes into and out of this year are not reliable.`)),
+  h("div","two",chart("Revenue","revenue",list),chart("Profit or loss","profit",list)),
+  model.partial!=null?h("p","mute",`* ${fyName(model.partial)} is a partial year, from incorporation. It is not annualised.`):"",
+  h("div","two split",timeline(),h("div","",h("h2","","Check these"),h("ul","",...flags.slice(0,view.allFlags?flags.length:CONFIG.flags).map(f=>h("li","",h("strong","",f.ids),h("div","",f.text)))),
+   flags.length>CONFIG.flags&&!view.allFlags&&button(`Show all ${flags.length}`,()=>{view.allFlags=true;render()}))),
+  h("details","",h("summary","",`All filings as filed (${records.length}, duplicates removed)`),
+   h("div","scroll",h("table","",h("tr","",...["ID","Form","Filed","Details"].map(t=>h("th","",t))),...rows)),
+   records.length>view.rows&&button("Load more",()=>{view.rows+=CONFIG.page;render();$("report").querySelector("details").open=true}))
+ );
+}
+function show(text){
+ $("error").replaceChildren();
+ try{const data=load(text);model={...clean(data),company:data.company,note:data.note};view={crore:false,allYears:false,allFlags:false,rows:CONFIG.page};render()}
+ catch(e){$("report").replaceChildren();
+  const detail=e.detail||(e.msg?"":e.message);
+  $("error").append(h("p","",e.msg||"The report couldn’t be built from this file."));
+  if(detail)$("error").append(h("details","",h("summary","","Details"),h("pre","",detail)))}
+}
+$("file").onchange=async e=>{const f=e.target.files[0];if(f)show(await f.text());e.target.value=""};
+$("run").onclick=()=>show($("paste").value);
+$("reset").onclick=()=>show($("default").textContent);
+show($("default").textContent);
+</script></body></html>
